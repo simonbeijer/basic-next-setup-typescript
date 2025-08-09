@@ -1,0 +1,33 @@
+services:
+  nextjs:
+    container_name: basic-next-setup # ❗ CHANGE THIS: Replace with your project name (e.g., "my-project-app")
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      # ❗ CHANGE THIS: Replace database name in URL (e.g., "postgresql://simon:S1m0n@postgres:5432/myprojectdb")
+      - DATABASE_URL=postgresql://simon:S1m0n@postgres:5432/basicnextsetupdb
+      - CHOKIDAR_USEPOLLING=true
+      - WATCHPACK_POLLING=true
+    depends_on:
+      - postgres
+    command: ["npm", "run", "dev"]
+
+  postgres:
+    image: postgres:15
+    container_name: my_postgres # ❗ CHANGE THIS: Replace with your project name (e.g., "my-project-postgres")
+    restart: always
+    environment:
+      POSTGRES_USER: simon
+      POSTGRES_PASSWORD: S1m0n
+      POSTGRES_DB: basicnextsetupdb # ❗ CHANGE THIS: Replace with your database name (e.g., "myprojectdb")
+    ports:
+      - "5432:5432" # ❗ OPTIONAL: Change if you need different port for multiple projects (e.g., "5433:5432")
+    volumes:
+      - postgres_data:/var/lib/postgresql/data # ❗ OPTIONAL: Update volume name if changed below
+
+volumes:
+  postgres_data: # ❗ OPTIONAL: Rename volume for multiple projects (e.g., "my_project_postgres_data")
