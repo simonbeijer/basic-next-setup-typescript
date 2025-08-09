@@ -45,68 +45,47 @@ This is a **production-ready Next.js 15 full-stack template** designed to give y
 
 ---
 
-## 🔧 **USER RESPONSIBILITIES**
-### Here Are The Things You Need To Setup
+## 🔧 **USER RESPONSIBILITIES** 
+### Tasks You Must Handle (AI Assistants Cannot Do These)
 
-**⚠️ CRITICAL: The following tasks MUST be done by YOU, not by any code assistant:**
+**⚠️ CRITICAL: These require manual setup and cannot be automated:**
 
-### 🐳 **Docker Database Setup**
-Your database is the foundation of your application - it's where all your user data, authentication info, and application state lives. Think of it as your app's memory that persists even when the server restarts.
-
+### 📦 **Dependency Installation**
+Install all required packages:
 ```bash
-docker compose up -d postgres
+npm install
 ```
 
-This command starts PostgreSQL in a Docker container, running in the background (`-d` flag). It's isolated from your system and easy to manage.
-
----
-
-### 📝 **Environment Variables**
-Environment variables are like your app's private configuration - they contain sensitive information that shouldn't be in your code. This keeps your secrets safe and lets you have different settings for development vs production.
-
-**Create a `.env` file in your project root:**
+### 📝 **Environment Variables** 
+Create a `.env` file in your project root:
 ```bash
 DATABASE_URL="postgresql://simon:S1m0n@postgres:5432/yourprojectdb"
 JWT_SECRET="your-secure-random-jwt-secret-32-characters-or-more"
 ```
+- Keep this file private - never commit to version control
+- Make JWT_SECRET long and random for security
 
-The `DATABASE_URL` tells your app how to connect to the database. The `JWT_SECRET` is used to encrypt user authentication tokens - make it long and random for security.
+### 🐳 **Docker Operations**
+Start your database container:
+```bash
+docker compose up -d postgres
+```
 
----
-
-### 🗄️ **Database Setup & Migrations**
-Your database needs to know what tables and structure to create. Prisma handles this through migrations - think of them as blueprints that build your database schema.
-
+### 🗄️ **Database Setup**
+Initialize your database schema:
 ```bash
 npm run prisma:generate
 npx prisma migrate dev --name init
 npm run seed  # (optional - adds sample data)
 ```
 
-These commands generate your database client, create the actual database tables, and optionally add some test data to work with.
-
----
-
-### 📦 **Dependency Installation**
-Your project needs all its packages and libraries installed. This is like gathering all the tools you need before starting to build.
-
+### 🚀 **Start Application**
+Launch your development server:
 ```bash
-npm install
+docker compose up nextjs
 ```
 
-This downloads all the packages listed in `package.json` - your React components, database tools, security libraries, and everything else the template uses.
-
----
-
-### 🚀 **Development Commands**
-Once everything is set up, you'll use these commands for testing and quality checks during development.
-
-```bash
-npm test           # Run your test suite
-npm run lint       # Check code quality and style
-```
-
-The docker-compose setup handles running your development server automatically, so you don't need to run `npm run dev` manually.
+**Note:** The setup order in the Complete Setup Workflow section below is critical - follow those steps exactly.
 
 ---
 
@@ -139,8 +118,8 @@ The docker-compose setup handles running your development server automatically, 
 4. **🐳 docker-compose.yml**
    ```yaml
    services:
-     nextjs:
-       container_name: your-project-app    # Change from "basic-next-setup"
+     your-project-name:                      # Change service name from "nextjs"
+       container_name: your-project-app      # Change from "basic-next-setup"
        environment:
          - DATABASE_URL=postgresql://simon:S1m0n@postgres:5432/yourprojectdb
      postgres:
@@ -170,54 +149,132 @@ The docker-compose setup handles running your development server automatically, 
 
 ---
 
-## 🚀 **Complete Setup Workflow**
-### Step-by-Step Process to Get Running
+## 🚀 **SETUP INSTRUCTIONS - FOLLOW EXACTLY IN THIS ORDER**
 
-### Phase 1: Environment Preparation (USER)
-1. **Prerequisites Check**
-   - Node.js v18+ installed
-   - Docker and Docker Compose installed
-   - npm or yarn available
+### 🚨 **STOP! READ THIS FIRST**
+**The order of these steps is CRITICAL. Doing them out of order will cause errors.**
 
-2. **Clone and Install**
-   ```bash
-   # YOUR responsibility to run:
-   npm install
-   ```
+**Template customization MUST happen BEFORE starting Docker containers.**
 
-3. **Environment Configuration**
-   ```bash
-   # Create .env file with:
-   DATABASE_URL="postgresql://simon:S1m0n@postgres:5432/yourprojectdb"
-   JWT_SECRET="your-secure-random-jwt-secret-32-characters-or-more"
-   ```
+---
 
-4. **Database Setup**
-   ```bash
-   # YOUR responsibility to run these commands:
-   docker compose up -d postgres
-   npm run prisma:generate  
-   npx prisma migrate dev --name init
-   npm run seed  # (optional - adds sample data)
-   ```
+## **PHASE 1: PREPARATION**
 
-### Phase 2: Code Customization (Can be assisted)
-5. **Project Branding** (follow Step 1 above)
-6. **Template Cleanup** (follow Steps 2-3 above)
+### ✅ **Step 1: Check Prerequisites**
+Make sure you have installed:
+- Node.js v18 or higher
+- Docker and Docker Compose 
+- npm
 
-### Phase 3: Launch (USER)
-7. **Start Development**
-   ```bash
-   # YOUR responsibility:
-   docker compose up nextjs
-   ```
-   Visit `http://localhost:3000`
+### ✅ **Step 2: Install Dependencies**
+**Run this command first:**
+```bash
+npm install
+```
 
-8. **Verify Setup**
-   - [ ] Login page loads correctly
-   - [ ] Can create test user and login
-   - [ ] Dashboard shows user information
-   - [ ] All branding shows your project name
+---
+
+## **PHASE 2: CUSTOMIZE TEMPLATE (BEFORE DOCKER!)**
+
+### ✅ **Step 3: ⚠️ CRITICAL - Update Docker Configuration**
+**MUST DO BEFORE starting any containers!**
+
+Open `docker-compose.yml` and change these template names to YOUR project names:
+
+**Find this section and update it:**
+```yaml
+services:
+  your-project-name:                     # ← Change service name from "nextjs"
+    container_name: your-project-app     # ← Change "basic-next-setup" to your project
+    environment:
+      - DATABASE_URL=postgresql://simon:S1m0n@postgres:5432/yourprojectdb
+
+  postgres:
+    container_name: your-project-postgres  # ← Change "my_postgres" 
+    environment:
+      POSTGRES_DB: yourprojectdb           # ← Change "basicnextsetupdb"
+```
+
+**Example:** If your project is called "taskmanager", use:
+- Service name: `taskmanager:` (instead of `nextjs:`)
+- `container_name: taskmanager-app`
+- `container_name: taskmanager-postgres` 
+- `POSTGRES_DB: taskmanagerdb`
+- Database URL: `postgresql://simon:S1m0n@postgres:5432/taskmanagerdb`
+
+### ✅ **Step 4: Create Environment File**
+Create a new file called `.env` in your project root folder.
+
+**The database name MUST match what you put in docker-compose.yml above:**
+```env
+DATABASE_URL="postgresql://simon:S1m0n@postgres:5432/yourprojectdb"
+JWT_SECRET="your-secure-random-jwt-secret-32-characters-or-more"
+```
+
+**Make sure:**
+- Replace `yourprojectdb` with the EXACT same database name from Step 3
+- Create a long, random JWT_SECRET (32+ characters)
+
+---
+
+## **PHASE 3: START SERVICES**
+
+### ✅ **Step 5: Start Database**
+**Now you can start Docker (after customization above):**
+```bash
+docker compose up -d postgres
+```
+
+### ✅ **Step 6: Initialize Database**
+**Run these commands in exact order:**
+```bash
+npm run prisma:generate
+npx prisma migrate dev --name init
+npm run seed
+```
+
+---
+
+## **PHASE 4: CUSTOMIZE BRANDING**
+
+### ✅ **Step 7: Update Project Files**
+Change these files to use your project name:
+
+1. **package.json** - Change `"name": "basic-next-setup"` to `"name": "your-project-name"`
+2. **README.md** - Update title and description 
+3. **src/app/layout.js** - Update the metadata title and description
+4. **Remove all `❗ CHANGE THIS` comments** from the codebase
+
+---
+
+## **PHASE 5: LAUNCH**
+
+### ✅ **Step 8: Start Your Application**
+```bash
+docker compose up your-project-name
+```
+(Replace `your-project-name` with the service name you set in docker-compose.yml)
+
+### ✅ **Step 9: Test Everything Works**
+Go to `http://localhost:3000` and verify:
+- [ ] Home page shows your project name (not "Template")
+- [ ] Login page works
+- [ ] Can create and login with test user  
+- [ ] Dashboard displays correctly
+- [ ] No template placeholder text visible
+
+---
+
+## 🎯 **QUICK REFERENCE - Do These Steps In Order:**
+1. Check prerequisites  
+2. `npm install`
+3. **⚠️ CRITICAL: Update docker-compose.yml names**
+4. Create `.env` with matching database name
+5. `docker compose up -d postgres` 
+6. Run Prisma commands
+7. Update branding files
+8. `docker compose up your-project-name`
+9. Test at localhost:3000
 
 ---
 
@@ -226,6 +283,10 @@ The docker-compose setup handles running your development server automatically, 
 ### Database Connection Issues
 - **Problem**: `ECONNREFUSED` errors
 - **Solution**: Ensure PostgreSQL container is running with `docker compose up -d postgres`
+
+### Database Name Mismatch Errors
+- **Problem**: Database connection fails or wrong database created
+- **Solution**: Ensure the database name in docker-compose.yml matches the one in your .env file
 
 ### Environment Variable Errors  
 - **Problem**: JWT or database errors
@@ -250,8 +311,8 @@ The docker-compose setup handles running your development server automatically, 
 
 ```bash
 # Development (Docker handles these)
-docker compose up nextjs     # Start development server
-docker compose up           # Start all services
+docker compose up your-project-name  # Start development server (replace with your service name)
+docker compose up                    # Start all services
 
 # Database  
 npm run prisma:generate    # Update Prisma client
