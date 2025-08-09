@@ -1,8 +1,6 @@
-# basic-next-setup
-<!-- ❗ CHANGE THIS: Replace with your project title -->
+# basic-setup-typescript
 
-<!-- ❗ CHANGE THIS: Replace with your project description -->
-A basic Next.js template with PostgreSQL, Docker, Jest, Cypress, and Tailwind CSS. This template provides a solid foundation for building modern web applications with authentication, database integration, and testing setup.
+A TypeScript Next.js template with PostgreSQL, Docker, Jest, Cypress, and Tailwind CSS. This template provides a solid foundation for building modern web applications with authentication, database integration, and testing setup.
 
 ## 🔥 **NEW PROJECT SETUP**
 
@@ -22,8 +20,7 @@ Make sure you have Node.js (v18+), npm, and Docker installed.
 
 Create a `.env` file in the project root with your database connection string:
 
-<!-- ❗ CHANGE THIS: Replace database name in URL with your project name -->
-DATABASE_URL="postgresql://simon:S1m0n@postgres:5432/basicnextsetupdb"
+DATABASE_URL="postgresql://simon:S1m0n@postgres:5432/basicsetuptypescriptdb"
 
 ## Prepare Database
 

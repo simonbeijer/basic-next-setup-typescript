@@ -225,19 +225,29 @@ JWT_SECRET="your-secure-random-jwt-secret-32-characters-or-more"
 docker compose up -d postgres
 ```
 
-### ✅ **Step 6: Initialize Database**
-**Run these commands in exact order:**
+### ✅ **Step 6: Start Next.js App Container**
+**Start the Next.js container (this will also ensure postgres is running):**
 ```bash
-npm run prisma:generate
-npx prisma migrate dev --name init
-npm run seed
+docker compose up -d basic-setup-typescript
 ```
+Replace `basic-setup-typescript` with your service name from docker-compose.yml.
+
+### ✅ **Step 7: Initialize Database**
+**🚨 IMPORTANT: Run these commands FROM INSIDE the Docker container:**
+```bash
+docker compose exec basic-setup-typescript npm run prisma:generate
+docker compose exec basic-setup-typescript npx prisma migrate dev --name init
+docker compose exec basic-setup-typescript npm run seed
+```
+
+**Why run from inside Docker?**
+Your .env file uses `postgres:5432` as the database host. This hostname only works inside Docker containers. Running Prisma commands from your local terminal will fail because your computer doesn't know what "postgres" means - it only works inside the Docker network.
 
 ---
 
 ## **PHASE 4: CUSTOMIZE BRANDING**
 
-### ✅ **Step 7: Update Project Files**
+### ✅ **Step 8: Update Project Files**
 Change these files to use your project name:
 
 1. **package.json** - Change `"name": "basic-next-setup"` to `"name": "your-project-name"`
@@ -249,13 +259,13 @@ Change these files to use your project name:
 
 ## **PHASE 5: LAUNCH**
 
-### ✅ **Step 8: Start Your Application**
+### ✅ **Step 9: Start Your Application**
 ```bash
 docker compose up your-project-name
 ```
 (Replace `your-project-name` with the service name you set in docker-compose.yml)
 
-### ✅ **Step 9: Test Everything Works**
+### ✅ **Step 10: Test Everything Works**
 Go to `http://localhost:3000` and verify:
 - [ ] Home page shows your project name (not "Template")
 - [ ] Login page works
@@ -281,7 +291,13 @@ Go to `http://localhost:3000` and verify:
 ## 🚨 **Troubleshooting Common Issues**
 
 ### Database Connection Issues
-- **Problem**: `ECONNREFUSED` errors
+- **Problem**: `Can't reach database server at postgres:5432`
+- **Solution**: You're running Prisma commands from your local terminal, but the database hostname `postgres` only works inside Docker containers. Run commands from inside Docker:
+  ```bash
+  docker compose exec your-project-name npx prisma migrate dev
+  ```
+
+- **Problem**: `ECONNREFUSED` errors  
 - **Solution**: Ensure PostgreSQL container is running with `docker compose up -d postgres`
 
 ### Database Name Mismatch Errors

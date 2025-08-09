@@ -14,15 +14,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  // ❗ CHANGE THIS: Replace with your project title (e.g., "My Project Name")
-  title: "Template",
-  // ❗ CHANGE THIS: Replace with your project description
-  description: "A modern Next.js template for web applications",
+  title: "Basic Setup TypeScript",
+  description: "A TypeScript Next.js template with PostgreSQL, Docker, and testing setup",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en"> {/* ❗ OPTIONAL: Change language code if needed (e.g., "sv" for Swedish) */}
+    <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
