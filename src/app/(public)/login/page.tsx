@@ -1,20 +1,22 @@
 "use client";
 import { useState } from "react";
+import type { FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { useUserContext } from "../../context/userContext";
-import Spinner from "../../components/spinner";
-import InputField from "@/app/components/inputField";
-import CustomButton from "@/app/components/button";
+import { useUserContext } from "@/context/userContext";
+import Spinner from "@/components/spinner";
+import InputField from "@/components/inputField";
+import Button from "@/components/button";
+import type { LoginFormData } from "@/types";
 
 export default function Login() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(false);
+  const [email, setEmail] = useState<string>("");
+  const [password, setPassword] = useState<string>("");
+  const [loading, setLoading] = useState<boolean>(false);
+  const [error, setError] = useState<boolean>(false);
   const { setUser } = useUserContext();
   const router = useRouter();
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>): Promise<void> => {
     e.preventDefault();
     setLoading(true);
 
@@ -30,9 +32,11 @@ export default function Login() {
     }
 
     try {
+      const loginData: LoginFormData = { email, password };
+      
       const response = await fetch("/api/auth/login", {
         method: "POST",
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify(loginData),
         headers: { "Content-Type": "application/json" },
       });
 
@@ -47,7 +51,7 @@ export default function Login() {
         setError(true);
       }
     } catch (error) {
-      console.error('❌ Login error:', error.message);
+      console.error('❌ Login error:', (error as Error).message);
       setError(true);
     } finally {
       setLoading(false);
@@ -94,8 +98,7 @@ export default function Login() {
                   Login failed. Please check your email and password.
                 </p>
               )}
-              <CustomButton 
-                callBack={handleSubmit} 
+              <Button 
                 text="Sign In" 
                 disabled={loading} 
                 type="submit"

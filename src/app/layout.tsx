@@ -1,6 +1,8 @@
 import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import "./globals.css";
-import ConditionalFooter from "./components/conditionalFooter";
+import ConditionalFooter from "@/components/conditionalFooter";
 import { Analytics } from '@vercel/analytics/react';
 
 const geistSans = Geist({
@@ -13,12 +15,16 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata = {
-  title: "Basic Setup TypeScript",
-  description: "A TypeScript Next.js template with PostgreSQL, Docker, and testing setup",
+export const metadata: Metadata = {
+  title: "Your Project Name", // ❗ CHANGE THIS: Replace with your project title
+  description: "Your project description", // ❗ CHANGE THIS: Replace with your project description
 };
 
-export default function RootLayout({ children }) {
+interface RootLayoutProps {
+  children: ReactNode;
+}
+
+export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en">
       <body

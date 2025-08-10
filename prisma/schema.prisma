@@ -21,4 +21,5 @@ model User {
   password  String
   role      String   @default("user") // "user" or "admin"
   createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }

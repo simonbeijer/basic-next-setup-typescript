@@ -4,7 +4,10 @@ logs
 .logs/
 .logs/*
 
+.claude
 .claude/
+.claude/*
+
 CLAUDE.md
 tools
 tools/

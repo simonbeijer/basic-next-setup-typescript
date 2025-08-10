@@ -1,24 +1,23 @@
 "use client";
 import { useState, useEffect } from "react";
-import { useUserContext } from "@/app/context/userContext";
-import TermsModal from "@/app/components/termsModal";
+import { useUserContext } from "@/context/userContext";
+import TermsModal from "@/components/termsModal";
 
 export default function Dashboard() {
-  const [showTermsModal, setShowTermsModal] = useState(false);
+  const [showTermsModal, setShowTermsModal] = useState<boolean>(false);
   const { user } = useUserContext();
 
   useEffect(() => {
-    // ❗ OPTIONAL: Change 'template' to match your project name for localStorage key (same as in termsModal.js)
+    // ❗ OPTIONAL: Change 'template' to match your project name for localStorage key (same as in termsModal.tsx)
     const termsAccepted = localStorage.getItem('template-terms-accepted');
     if (!termsAccepted) {
       setShowTermsModal(true);
     }
   }, []);
 
-  const closeTermsModal = () => {
+  const closeTermsModal = (): void => {
     setShowTermsModal(false);
   };
-
 
   return (
     <div className="h-[calc(100vh-3rem)] bg-background flex flex-col overflow-hidden">

@@ -6,10 +6,10 @@ export default function Home() {
       <main className="flex flex-col gap-8 text-center">
         <div className="space-y-6">
           <h1 className="text-4xl font-bold text-foreground">
-            Welcome to template
+            Welcome to Your Project {/* ❗ CHANGE THIS: Replace with your project name */}
           </h1>
           <p className="text-lg text-grey max-w-md">
-            A modern Next.js template for web applications
+            Your project description {/* ❗ CHANGE THIS: Replace with your project description */}
           </p>
           <Link href="login" className="inline-block bg-primary hover:bg-blue-600 text-white px-6 py-3 rounded-lg transition-colors">
             Get Started

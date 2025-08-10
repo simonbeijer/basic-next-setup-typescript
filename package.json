@@ -1,5 +1,5 @@
 {
-  "name": "basic-setup-typescript",
+  "name": "basic-setup-next-typescript",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -34,12 +34,18 @@
   "devDependencies": {
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.3.0",
+    "@types/bcrypt": "^5.0.2",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.1.9",
+    "@types/react-dom": "^19.1.7",
     "cypress": "^14.5.4",
     "eslint": "^9.29.0",
     "eslint-config-next": "15.3.3",
     "jest": "^30.0.0",
     "jest-environment-jsdom": "^30.0.0",
-    "prettier": "^3.4.2"
+    "prettier": "^3.4.2",
+    "typescript": "^5.6.0",
+    "zod": "^3.25.76"
   },
   "resolutions": {
     "postcss": "8.4.31"

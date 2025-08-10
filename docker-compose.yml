@@ -1,6 +1,6 @@
 services:
-  basic-setup-typescript:
-    container_name: basic-setup-typescript-app
+  your-project-name: # ❗ CHANGE THIS: Replace with your project name (e.g., "my-project-app")
+    container_name: your-project-app # ❗ CHANGE THIS: Replace with your project name (e.g., "my-project-app")
     build: .
     ports:
       - "3000:3000"
@@ -8,7 +8,8 @@ services:
       - .:/app
       - /app/node_modules
     environment:
-      - DATABASE_URL=postgresql://simon:S1m0n@postgres:5432/basicsetuptypescriptdb
+      # ❗ CHANGE THIS: Replace database name in URL (e.g., "postgresql://simon:S1m0n@postgres:5432/myprojectdb")
+      - DATABASE_URL=postgresql://simon:S1m0n@postgres:5432/yourprojectdb
       - CHOKIDAR_USEPOLLING=true
       - WATCHPACK_POLLING=true
     depends_on:
@@ -17,16 +18,16 @@ services:
 
   postgres:
     image: postgres:15
-    container_name: basic-setup-typescript-postgres
+    container_name: your-project-postgres # ❗ CHANGE THIS: Replace with your project name (e.g., "my-project-postgres")
     restart: always
     environment:
       POSTGRES_USER: simon
       POSTGRES_PASSWORD: S1m0n
-      POSTGRES_DB: basicsetuptypescriptdb
+      POSTGRES_DB: yourprojectdb # ❗ CHANGE THIS: Replace with your database name (e.g., "myprojectdb")
     ports:
-      - "5432:5432"
+      - "5432:5432" # ❗ OPTIONAL: Change if you need different port for multiple projects (e.g., "5433:5432")
     volumes:
-      - basic_setup_typescript_data:/var/lib/postgresql/data
+      - your_project_postgres_data:/var/lib/postgresql/data # ❗ OPTIONAL: Update volume name if changed below
 
 volumes:
-  basic_setup_typescript_data:
+  your_project_postgres_data: # ❗ OPTIONAL: Rename volume for multiple projects (e.g., "my_project_postgres_data")
